@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Whitelisted Club — Events, news and early access in blockchain, AI & tech</title>
+  <meta name="description" content="One email a week: worldwide events worth going to, the latest in blockchain, AI and tech, and early access you won't find anywhere else.">
+  <link rel="canonical" href="https://whitelisted.club/">
+  <meta name="theme-color" content="#0B0B0F">
+
+  <!-- Social share preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://whitelisted.club/">
+  <meta property="og:title" content="The Whitelisted Club">
+  <meta property="og:description" content="Events, news and early access in blockchain, AI & tech. One email a week.">
+  <meta property="og:image" content="https://whitelisted.club/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://whitelisted.club/assets/og.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #0B0B0F;
+      --panel: #15151A;
+      --line: #24231F;
+      --line-strong: #34332F;
+      --bone: #F4F3EE;
+      --bone-line: #DEDCD3;
+      --text-soft: #C9C7BE;
+      --text-mute: #8D8B84;
+      --text-dim: #6E6C66;
+      --ink-soft: #55534C;
+      --lime: #C6F432;
+      --lime-hover: #E2FF8A;
+      --display: 'Space Grotesk', system-ui, sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--black); color: var(--bone); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: var(--lime); text-decoration: none; }
+    a:hover { color: var(--lime-hover); }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    img { max-width: 100%; display: block; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; }
+    p { margin: 0; }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+    .eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Nav */
+    .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 28px; padding-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--bone); font-family: var(--display); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand:hover { color: var(--bone); }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; }
+    .nav-links a { color: var(--text-soft); }
+    .nav-links a:hover { color: var(--bone); }
+    .nav-links .pill { background: var(--lime); color: var(--black); font-weight: 600; padding: 12px 20px; border-radius: 999px; }
+    .nav-links .pill:hover { background: var(--lime-hover); color: var(--black); }
+
+    /* Hero */
+    .hero { display: flex; flex-direction: column; gap: 32px; padding-top: 96px; padding-bottom: 112px; }
+    .hero h1 { font-size: clamp(56px, 9vw, 128px); line-height: 0.95; letter-spacing: -0.04em; max-width: 11ch; }
+    .hero .lede { font-size: clamp(18px, 2vw, 22px); line-height: 1.55; color: var(--text-soft); max-width: 620px; }
+    .fine { font-size: 14px; color: var(--text-mute); }
+
+    /* Form */
+    .signup { display: flex; flex-wrap: wrap; gap: 12px; max-width: 560px; }
+    .signup input { flex: 1 1 260px; min-width: 0; height: 56px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--bone); font: 16px var(--body); }
+    .signup input::placeholder { color: var(--text-dim); }
+    .signup button { height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--lime); color: var(--black); font: 600 16px var(--body); cursor: pointer; transition: background .15s; }
+    .signup button:hover { background: var(--lime-hover); }
+    .signup button[disabled] { opacity: .6; cursor: wait; }
+    .signup .status { flex-basis: 100%; font-size: 15px; min-height: 1.4em; }
+    .signup .status.ok { color: var(--lime); }
+    .signup .status.err { color: #FF8A7A; }
+    .signup.on-lime input { background: var(--bone); color: var(--black); border-color: var(--black); }
+    .signup.on-lime button { background: var(--black); color: var(--bone); }
+    .signup.on-lime button:hover { background: #26262C; }
+    .signup.on-lime .status.ok, .signup.on-lime .status.err { color: var(--black); font-weight: 600; }
+
+    /* Proof */
+    .proof { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; padding-top: 40px; padding-bottom: 40px; }
+    .stat { display: flex; flex-direction: column; gap: 6px; }
+    .stat b { font-family: var(--display); font-size: 44px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat span { font-size: 14px; color: var(--text-mute); }
+
+    /* Sections */
+    .section { padding-top: 112px; padding-bottom: 112px; display: flex; flex-direction: column; gap: 48px; }
+    .section-head { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+    .section-head h2 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.03em; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+    .card .num { font-family: var(--mono); font-size: 13px; color: var(--lime); }
+    .card h3 { font-size: 26px; }
+    .card p { font-size: 16px; line-height: 1.6; color: var(--text-soft); }
+    .card.lime { background: var(--lime); color: var(--black); border-color: var(--lime); }
+    .card.lime .num, .card.lime p { color: var(--black); }
+
+    /* Issue */
+    .issue { padding-bottom: 112px; }
+    .issue-box { background: var(--bone); color: var(--black); border-radius: 28px; padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px; }
+    .issue-intro { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; }
+    .issue-intro .eyebrow { color: var(--ink-soft); }
+    .issue-intro h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; }
+    .btn-dark { align-self: flex-start; margin-top: 8px; background: var(--black); color: var(--bone); font-weight: 600; padding: 14px 24px; border-radius: 999px; }
+    .btn-dark:hover { background: #26262C; color: var(--bone); }
+    .issue-list { flex: 2 1 420px; margin: 0; padding: 0; list-style: none; }
+    .issue-list li { padding: 20px 0; border-bottom: 1px solid var(--bone-line); display: flex; gap: 20px; }
+    .issue-list li:last-child { border-bottom: 0; }
+    .issue-list .tag { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); padding-top: 4px; min-width: 72px; }
+    .issue-list .title { font-size: 18px; line-height: 1.45; }
+
+    /* About */
+    .about { padding-bottom: 112px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+    .about img { flex: 1 1 360px; width: 100%; max-width: 540px; min-width: 0; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 35%; border-radius: 28px; }
+    .about-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; }
+    .about-text h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; }
+    .about-text p { font-size: 18px; line-height: 1.6; color: var(--text-soft); }
+
+    /* Partners */
+    .partners { border-top: 1px solid var(--line); }
+    .partners-inner { padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 28px; }
+    .partners .eyebrow { color: var(--text-mute); }
+    .logos { display: flex; flex-wrap: wrap; gap: 20px 56px; font-family: var(--display); font-size: 28px; font-weight: 700; color: var(--text-dim); }
+    .partners p { font-size: 16px; color: var(--text-soft); }
+
+    /* CTA */
+    .cta { padding-top: 32px; padding-bottom: 96px; }
+    .cta-box { background: var(--lime); color: var(--black); border-radius: 32px; padding: clamp(40px, 6vw, 88px); display: flex; flex-direction: column; gap: 28px; }
+    .cta-box h2 { font-size: clamp(40px, 6vw, 80px); line-height: 0.95; letter-spacing: -0.04em; max-width: 12ch; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); }
+    .foot { padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--text-mute); }
+    .foot nav { display: flex; gap: 24px; }
+    .foot a { color: var(--text-mute); }
+    .foot a:hover { color: var(--bone); }
+
+    @media (max-width: 640px) {
+      .wrap { padding-left: 20px; padding-right: 20px; }
+      .hero { padding-top: 56px; padding-bottom: 72px; }
+      .section { padding-top: 72px; padding-bottom: 72px; }
+      .nav-links { gap: 18px; }
+      .nav-links a:not(.pill) { display: none; }
+      .signup button { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <header class="wrap nav">
+    <a class="brand" href="#top" aria-label="The Whitelisted Club, home">
+      <svg width="40" height="28" viewBox="0 0 120 84" aria-hidden="true"><polyline points="8,14 30,74 52,30 70,74 112,8" fill="none" stroke="#C6F432" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      whitelisted club
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#issue">Latest issue</a>
+      <a href="#about">About</a>
+      <a href="#partners">Partner with us</a>
+      <a class="pill" href="#join">Get whitelisted</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="top" class="wrap hero">
+      <span class="eyebrow">Weekly · Events · Blockchain, AI &amp; tech</span>
+      <h1>You're on the list.</h1>
+      <p class="lede">Worldwide events worth going to, the latest in blockchain, AI and tech, and early access you won't find anywhere else. One email a week with everything that matters.</p>
+      <form class="signup" data-signup novalidate>
+        <label class="sr-only" for="email-hero">Email address</label>
+        <input id="email-hero" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+        <button type="submit">Get whitelisted</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="fine">Join founders, builders and traders. Unsubscribe anytime.</p>
+    </section>
+
+    <section class="proof" aria-label="Track record">
+      <div class="wrap proof-grid">
+        <div class="stat"><b>33</b><span>events produced</span></div>
+        <div class="stat"><b>60+</b><span>sponsors and partners</span></div>
+        <div class="stat"><b>5,000+</b><span>event attendees in the network</span></div>
+        <div class="stat"><b>3 yrs</b><span>inside the industry</span></div>
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="section-head">
+        <span class="eyebrow">Every week</span>
+        <h2>Three things, five minutes.</h2>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="num">01</span><h3>Events</h3><p>The conferences and side events worth your time, and the ones you can skip.</p></article>
+        <article class="card"><span class="num">02</span><h3>News</h3><p>What actually moved in blockchain, AI and tech, explained in a few lines.</p></article>
+        <article class="card lime"><span class="num">03</span><h3>Access</h3><p>Private invites, promo codes and early spots, for members only.</p></article>
+      </div>
+    </section>
+
+    <section id="issue" class="wrap issue">
+      <div class="issue-box">
+        <div class="issue-intro">
+          <span class="eyebrow">Issue #1 · Preview</span>
+          <h2>Inside this week's email</h2>
+          <a class="btn-dark" href="#join">Read the full issue</a>
+        </div>
+        <ol class="issue-list">
+          <li><span class="tag">Breaking</span><span class="title">ApeCoin bridge exploited for ~US$9.9M: what holders should do</span></li>
+          <li><span class="tag">Japan</span><span class="title">The 20% crypto tax is now law</span></li>
+          <li><span class="tag">Korea</span><span class="title">Draft Digital Asset Basic Act: bank-led won stablecoins</span></li>
+          <li><span class="tag">Events</span><span class="title">Art Basel Miami Beach, Dec 4–6: how to plan your side events</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="wrap about">
+      <img src="assets/melanie.jpg" alt="Melanie, founder of The Whitelisted Club, with her white cat" width="1400" height="788" loading="lazy">
+      <div class="about-text">
+        <span class="eyebrow">Written from the inside</span>
+        <h2>I produce the events. This is what I see.</h2>
+        <p>I'm Melanie, an event producer based in Tokyo. For three years I've built activations for crypto brands across Asia and beyond. The Whitelisted Club is where I share what's worth your time before everyone else hears about it.</p>
+      </div>
+    </section>
+
+    <section id="partners" class="partners">
+      <div class="wrap partners-inner">
+        <span class="eyebrow">Brands I've worked with</span>
+        <div class="logos"><span>Kraken</span><span>Arbitrum</span><span>Polymarket</span><span>Kast</span></div>
+        <p>Want to reach this audience? <a href="mailto:hello@whitelisted.club">hello@whitelisted.club</a></p>
+      </div>
+    </section>
+
+    <section id="join" class="wrap cta">
+      <div class="cta-box">
+        <h2>Get on the list before it fills up.</h2>
+        <form class="signup on-lime" data-signup novalidate>
+          <label class="sr-only" for="email-cta">Email address</label>
+          <input id="email-cta" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+          <button type="submit">Get whitelisted</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year">2026</span> The Whitelisted Club · Tokyo</span>
+      <nav aria-label="Social">
+        <a href="https://x.com/whitelistedclub" rel="noopener" target="_blank">X</a>
+        <a href="https://instagram.com/whitelistedclub" rel="noopener" target="_blank">Instagram</a>
+        <a href="https://www.linkedin.com/" rel="noopener" target="_blank">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    document.querySelectorAll('[data-signup]').forEach((form) => {
+      const input = form.querySelector('input[type="email"]');
+      const button = form.querySelector('button');
+      const status = form.querySelector('.status');
+
+      const show = (msg, kind) => {
+        status.textContent = msg;
+        status.className = 'status ' + (kind || '');
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = input.value.trim();
+        if (!EMAIL_RE.test(email)) {
+          show('Please enter a valid email address.', 'err');
+          input.focus();
+          return;
+        }
+        button.disabled = true;
+        const label = button.textContent;
+        button.textContent = 'Adding you…';
+        show('');
+        try {
+          const res = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, source: form.closest('#join') ? 'footer_cta' : 'hero' })
+          });
+          if (!res.ok) throw new Error('bad status ' + res.status);
+          form.reset();
+          show("You're whitelisted. Check your inbox to confirm.", 'ok');
+        } catch (err) {
+          show('Something went wrong. Please try again in a moment.', 'err');
+        } finally {
+          button.disabled = false;
+          button.textContent = label;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
